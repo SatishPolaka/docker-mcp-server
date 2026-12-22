@@ -54,7 +54,13 @@ const tools = [
     description: "List running and stopped Docker containers.",
     inputSchema: objectSchema({
       all: { type: "boolean", default: true }
-    })
+    }),
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    }
   },
   {
     name: "container_logs",
@@ -76,17 +82,35 @@ const tools = [
         type: "boolean",
         default: true
       }
-    }, ["name"])
+    }, ["name"]),
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    }
   },
   {
     name: "inspect_container",
     description: "Inspect a container with secrets and host bind paths redacted.",
-    inputSchema: objectSchema(nameProperty, ["name"])
+    inputSchema: objectSchema(nameProperty, ["name"]),
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    }
   },
   {
     name: "container_health",
     description: "Show health, restart count, exit code and OOM status.",
-    inputSchema: objectSchema(nameProperty, ["name"])
+    inputSchema: objectSchema(nameProperty, ["name"]),
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    }
   },
   {
     name: "failed_containers",
@@ -98,7 +122,13 @@ const tools = [
         maximum: 1000,
         default: 3
       }
-    })
+    }),
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    }
   },
   {
     name: "container_processes",
@@ -110,12 +140,24 @@ const tools = [
         maxLength: 100,
         default: "aux"
       }
-    }, ["name"])
+    }, ["name"]),
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    }
   },
   {
     name: "docker_stats",
     description: "Get CPU, memory, PID, network and block-I/O metrics for running containers.",
-    inputSchema: objectSchema()
+    inputSchema: objectSchema(),
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    }
   },
   {
     name: "docker_events",
@@ -140,49 +182,103 @@ const tools = [
           "health_status"
         ]
       }
-    })
+    }),
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    }
   },
   {
     name: "docker_system_info",
     description: "Get filtered Docker Engine and host information.",
-    inputSchema: objectSchema()
+    inputSchema: objectSchema(),
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    }
   },
   {
     name: "docker_disk_usage",
     description: "Get Docker image, container, volume and build-cache disk usage.",
-    inputSchema: objectSchema()
+    inputSchema: objectSchema(),
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    }
   },
   {
     name: "list_images",
     description: "List Docker images and sizes.",
     inputSchema: objectSchema({
       all: { type: "boolean", default: true }
-    })
+    }),
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    }
   },
   {
     name: "list_volumes",
     description: "List Docker volumes without reading their contents.",
-    inputSchema: objectSchema()
+    inputSchema: objectSchema(),
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    }
   },
   {
     name: "list_networks",
     description: "List Docker networks.",
-    inputSchema: objectSchema()
+    inputSchema: objectSchema(),
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    }
   },
   {
     name: "inspect_network",
     description: "Inspect a Docker network and attached containers.",
-    inputSchema: objectSchema(nameProperty, ["name"])
+    inputSchema: objectSchema(nameProperty, ["name"]),
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    }
   },
   {
     name: "container_port_mappings",
     description: "Show published and exposed ports for a container.",
-    inputSchema: objectSchema(nameProperty, ["name"])
+    inputSchema: objectSchema(nameProperty, ["name"]),
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    }
   },
   {
     name: "container_network_connections",
     description: "Show a container's Docker network attachments and addresses.",
-    inputSchema: objectSchema(nameProperty, ["name"])
+    inputSchema: objectSchema(nameProperty, ["name"]),
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    }
   },
   {
     name: "diagnose_container",
@@ -195,17 +291,35 @@ const tools = [
         maximum: 500,
         default: 100
       }
-    }, ["name"])
+    }, ["name"]),
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    }
   },
   {
     name: "list_services",
     description: "List Docker Swarm services. Returns an error when Swarm is unavailable.",
-    inputSchema: objectSchema()
+    inputSchema: objectSchema(),
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    }
   },
   {
     name: "inspect_service",
     description: "Inspect a Docker Swarm service.",
-    inputSchema: objectSchema(nameProperty, ["name"])
+    inputSchema: objectSchema(nameProperty, ["name"]),
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    }
   },
   {
     name: "service_tasks",
@@ -215,17 +329,35 @@ const tools = [
         type: "string",
         minLength: 1
       }
-    }, ["service"])
+    }, ["service"]),
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    }
   },
   {
     name: "list_nodes",
     description: "List Docker Swarm nodes.",
-    inputSchema: objectSchema()
+    inputSchema: objectSchema(),
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    }
   },
   {
     name: "start_container",
     description: "Start an approved container. Disabled by default and requires reason plus confirmation.",
-    inputSchema: objectSchema(writeProperties, ["name", "reason", "confirm"])
+    inputSchema: objectSchema(writeProperties, ["name", "reason", "confirm"]),
+    annotations: {
+      readOnlyHint: false,
+      destructiveHint: false,
+      idempotentHint: false,
+      openWorldHint: false
+    }
   },
   {
     name: "stop_container",
@@ -238,7 +370,13 @@ const tools = [
         maximum: 120,
         default: 30
       }
-    }, ["name", "reason", "confirm"])
+    }, ["name", "reason", "confirm"]),
+    annotations: {
+      readOnlyHint: false,
+      destructiveHint: true,
+      idempotentHint: false,
+      openWorldHint: false
+    }
   },
   {
     name: "restart_container",
@@ -251,52 +389,37 @@ const tools = [
         maximum: 120,
         default: 30
       }
-    }, ["name", "reason", "confirm"])
+    }, ["name", "reason", "confirm"]),
+    annotations: {
+      readOnlyHint: false,
+      destructiveHint: true,
+      idempotentHint: false,
+      openWorldHint: false
+    }
   },
   {
     name: "pause_container",
     description: "Pause an approved container.",
-    inputSchema: objectSchema(writeProperties, ["name", "reason", "confirm"])
+    inputSchema: objectSchema(writeProperties, ["name", "reason", "confirm"]),
+    annotations: {
+      readOnlyHint: false,
+      destructiveHint: true,
+      idempotentHint: false,
+      openWorldHint: false
+    }
   },
   {
     name: "unpause_container",
     description: "Unpause an approved container.",
-    inputSchema: objectSchema(writeProperties, ["name", "reason", "confirm"])
+    inputSchema: objectSchema(writeProperties, ["name", "reason", "confirm"]),
+    annotations: {
+      readOnlyHint: false,
+      destructiveHint: false,
+      idempotentHint: false,
+      openWorldHint: false
+    }
   }
 ];
-
-// =====================================================
-// NEW: MCP SECURITY ANNOTATIONS FOR ALL 26 TOOLS
-// =====================================================
-
-// These tools can change container state.
-const writeToolNames = new Set([
-  "start_container",
-  "stop_container",
-  "restart_container",
-  "pause_container",
-  "unpause_container"
-]);
-
-// Add the four explicit MCP annotations to every tool.
-for (const tool of tools) {
-  const isWriteTool = writeToolNames.has(tool.name);
-
-  tool.annotations = {
-    // Read-only tools cannot change Docker state.
-    readOnlyHint: !isWriteTool,
-
-    // Conservatively mark lifecycle operations as destructive.
-    destructiveHint: isWriteTool,
-
-    // Read operations are safe to repeat.
-    // Lifecycle operations are conservatively marked non-idempotent.
-    idempotentHint: !isWriteTool,
-
-    // Assumes Docker access is restricted to configured infrastructure.
-    openWorldHint: false
-  };
-}
 
 // =====================================================
 // MCP LIST TOOLS HANDLER
