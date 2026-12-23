@@ -90,3 +90,7 @@ Guarded operations: `start_container`, `stop_container`, `restart_container`, `p
 
 Access to the Docker socket is highly privileged. Run this MCP server only on trusted hosts and clients, preferably through a tightly controlled service account or isolated management host. Do not expose it directly to the public internet.
 
+## License
+
+This project is licensed under the MIT License.
+See the [LICENSE](LICENSE) file for details.
